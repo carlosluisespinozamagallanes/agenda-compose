@@ -49,8 +49,7 @@ fun AppointmentCard(
     ) {
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = SurfaceVariant),
-            elevation = 0.dp
+            colors = CardDefaults.cardColors(containerColor = SurfaceVariant)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
