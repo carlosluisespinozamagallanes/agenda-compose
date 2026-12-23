@@ -1,21 +1,25 @@
 package com.example.agenda.ui
 
-import java.text.DateFormat
-import java.text.NumberFormat
+import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
 fun formatDate(millis: Long): String =
-    DateFormat.getDateInstance(DateFormat.SHORT, Locale.getDefault()).format(Date(millis))
+    SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(millis))
 
 fun formatTime(millis: Long): String =
-    DateFormat.getTimeInstance(DateFormat.SHORT, Locale.getDefault()).format(Date(millis))
+    SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(millis))
 
 fun formatDateTime(millis: Long): String = "${formatDate(millis)} ${formatTime(millis)}"
 
+fun parseDateTime(date: String, time: String): Long {
+    val sdf = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
+    return sdf.parse("$date $time")?.time ?: System.currentTimeMillis()
+}
+
 fun formatCurrency(amount: Double): String =
-    NumberFormat.getCurrencyInstance(Locale.getDefault()).format(amount)
+    java.text.NumberFormat.getCurrencyInstance(Locale.getDefault()).format(amount)
 
 fun startOfDay(millis: Long): Long {
     val calendar = Calendar.getInstance()
