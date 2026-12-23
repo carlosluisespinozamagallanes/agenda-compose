@@ -66,14 +66,6 @@ fun AgendaScreen(viewModel: AppViewModel) {
             showForm = false
         },
         onCancel = { editing = null; showForm = false },
-        onWhatsApp = { a ->
-            val ctx = LocalContext.current
-            IntentHelper.openWhatsApp(ctx, a) { /* WhatsApp no disponible */ }
-        },
-        onMaps = { address ->
-            val ctx = LocalContext.current
-            IntentHelper.openMaps(ctx, address) { /* Mapas no disponible */ }
-        },
         onToggle = { a -> toggleStatus(viewModel, a) },
         onDelete = { a -> viewModel.delete(a) },
         todayCards = todayCards,
@@ -93,8 +85,6 @@ private fun BoxContent(
     onEdit: (AppointmentEntity) -> Unit,
     onSave: (AppointmentEntity) -> Unit,
     onCancel: () -> Unit,
-    onWhatsApp: @Composable (AppointmentEntity) -> Unit,
-    onMaps: @Composable (String) -> Unit,
     onToggle: (AppointmentEntity) -> Unit,
     onDelete: (AppointmentEntity) -> Unit,
     todayCards: List<AppointmentEntity>,
@@ -103,6 +93,7 @@ private fun BoxContent(
     incomeToday: Double,
     incomeMonth: Double
 ) {
+    val context = LocalContext.current
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             topBar = {
@@ -135,10 +126,9 @@ private fun BoxContent(
                     }
                     items(todayCards, key = { it.id }) { a ->
                         AppointmentCard(
+                            context = context,
                             appointment = a,
                             onEdit = { onEdit(a) },
-                            onWhatsApp = { onWhatsApp(a) },
-                            onMaps = { onMaps(a.address) },
                             onToggleComplete = { onToggle(a) },
                             onDelete = { onDelete(a) }
                         )
@@ -148,10 +138,9 @@ private fun BoxContent(
                     }
                     items(tomorrowCards, key = { it.id }) { a ->
                         AppointmentCard(
+                            context = context,
                             appointment = a,
                             onEdit = { onEdit(a) },
-                            onWhatsApp = { onWhatsApp(a) },
-                            onMaps = { onMaps(a.address) },
                             onToggleComplete = { onToggle(a) },
                             onDelete = { onDelete(a) }
                         )
@@ -161,10 +150,9 @@ private fun BoxContent(
                     }
                     items(upcomingCards, key = { it.id }) { a ->
                         AppointmentCard(
+                            context = context,
                             appointment = a,
                             onEdit = { onEdit(a) },
-                            onWhatsApp = { onWhatsApp(a) },
-                            onMaps = { onMaps(a.address) },
                             onToggleComplete = { onToggle(a) },
                             onDelete = { onDelete(a) }
                         )

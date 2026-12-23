@@ -1,5 +1,6 @@
 package com.example.agenda.ui
 
+import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -15,10 +16,9 @@ import com.example.agenda.ui.theme.statusColor
 
 @Composable
 fun AppointmentCard(
+    context: Context,
     appointment: AppointmentEntity,
     onEdit: () -> Unit,
-    onWhatsApp: @Composable () -> Unit,
-    onMaps: @Composable () -> Unit,
     onToggleComplete: () -> Unit,
     onDelete: () -> Unit
 ) {
@@ -68,10 +68,10 @@ fun AppointmentCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Button(onClick = { onWhatsApp() }) {
+                Button(onClick = { IntentHelper.openWhatsApp(context, appointment) { /* n/a */ } }) {
                     Text(text = "WhatsApp")
                 }
-                Button(onClick = { onMaps() }) {
+                Button(onClick = { IntentHelper.openMaps(context, appointment.address) { /* n/a */ } }) {
                     Text(text = "Ver en mapas")
                 }
             }
