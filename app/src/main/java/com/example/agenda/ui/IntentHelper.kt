@@ -14,9 +14,9 @@ object IntentHelper {
         appointment: AppointmentEntity,
         onNotAvailable: () -> Unit
     ) {
-        val text = "Hola ${appointment.clientName}, te escribo por tu cita de " +
+        val text = "Hola ${appointment.clientName}, te escribo respecto a tu orden de servicio de " +
             "${appointment.description} programada para ${formatDateTime(appointment.dateTimeMillis)}. " +
-            "Quedo atento a tu respuesta, gracias."
+            "Quedo atento para confirmar la visita técnica y el cobro. Gracias."
         val encodedPhone = appointment.phone.replace(Regex("[^0-9+]"), "")
         val url = "https://wa.me/$encodedPhone?text=${URLEncoder.encode(text, "UTF-8")}"
         openUrl(context, url, onNotAvailable)

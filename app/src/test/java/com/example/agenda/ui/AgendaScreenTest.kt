@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.createComposeRule
 import androidx.compose.ui.test.displayDensity
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.contains
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodes
@@ -63,7 +64,8 @@ class AgendaScreenTest {
         }
         composeTestRule.waitUntilIdle()
 
-        // Pestañas
+        // Título y pestañas
+        composeTestRule.onNodeWithText("Órdenes de Servicio").assertIsDisplayed()
         composeTestRule.onNode(hasText(contains("Hoy"))).assertIsDisplayed()
         composeTestRule.onNode(hasText(contains("Mañana"))).assertIsDisplayed()
         composeTestRule.onNode(hasText(contains("Próximos"))).assertIsDisplayed()
@@ -93,8 +95,8 @@ class AgendaScreenTest {
         }
         composeTestRule.waitUntilIdle()
 
-        // Abrir el formulario de nueva cita
-        composeTestRule.onNode(hasContentDescription("Nueva cita")).performClick()
+        // Abrir el formulario de nueva orden de servicio
+        composeTestRule.onNode(hasContentDescription("Nueva orden")).performClick()
         composeTestRule.waitUntilIdle()
 
         // Todos los campos del formulario deben estar visibles
@@ -112,7 +114,7 @@ class AgendaScreenTest {
     }
 
     private fun checkActionButtonsWithinWidthAndNoOverlap(rule: ComposeTestRule) {
-        val descriptions = listOf("WhatsApp", "Mapas", "Completar", "Reabrir", "Nueva cita")
+        val descriptions = listOf("WhatsApp", "Mapas", "Completar", "Reabrir", "Nueva orden")
         val bounds = mutableListOf<BoundsInRoot>()
         for (description in descriptions) {
             val collection = rule.onAllNodes(hasContentDescription(description))

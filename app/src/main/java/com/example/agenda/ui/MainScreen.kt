@@ -28,6 +28,7 @@ import androidx.compose.material3.TabDefaults
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.agenda.data.local.AppointmentEntity
@@ -106,11 +108,16 @@ fun AgendaScreen(viewModel: AppViewModel) {
                 onClick = { formMode = FormMode.Add },
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.Default.Add, contentDescription = "Nueva cita")
+                Icon(Icons.Default.Add, contentDescription = "Nueva orden")
             }
         } else null
     ) { padding ->
         Column(modifier = Modifier.padding(padding)) {
+            Text(
+                text = "Órdenes de Servicio",
+                style = MaterialTheme.typography.headlineSmall
+            )
+            Spacer(modifier = Modifier.height(8.dp))
             HeaderSummary(incomeToday = incomeToday, incomeMonth = incomeMonth)
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -159,14 +166,14 @@ fun AgendaScreen(viewModel: AppViewModel) {
                             onEdit = { formMode = FormMode.Edit(appointment.id) },
                             onWhatsApp = {
                                 IntentHelper.openWhatsApp(
-                                    androidx.compose.ui.platform.LocalContext.current,
+                                    LocalContext.current,
                                     appointment,
                                     { transientMessage = "No se pudo abrir WhatsApp" }
                                 )
                             },
                             onMaps = {
                                 IntentHelper.openMaps(
-                                    androidx.compose.ui.platform.LocalContext.current,
+                                    LocalContext.current,
                                     appointment.address,
                                     { transientMessage = "No se pudo abrir Mapas" }
                                 )
@@ -195,12 +202,12 @@ fun AgendaScreen(viewModel: AppViewModel) {
                     onSave = { entity ->
                         viewModel.save(entity)
                         formMode = null
-                        transientMessage = "Cita guardada"
+                        transientMessage = "Orden guardada"
                     },
                     onDelete = { entity ->
                         viewModel.delete(entity)
                         formMode = null
-                        transientMessage = "Cita eliminada"
+                        transientMessage = "Orden eliminada"
                     },
                     onCancel = { formMode = null }
                 )
@@ -212,7 +219,7 @@ fun AgendaScreen(viewModel: AppViewModel) {
                     onConfirm = {
                         viewModel.delete(appointment)
                         deleteTarget = null
-                        transientMessage = "Cita eliminada"
+                        transientMessage = "Orden eliminada"
                     },
                     onCancel = { deleteTarget = null }
                 )
@@ -266,7 +273,7 @@ private fun EmptyListMessage(tab: AppointmentTab) {
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = "No hay citas $label",
+            text = "No hay órdenes $label",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -281,9 +288,9 @@ private fun ConfirmDeleteDialog(
 ) {
     AlertDialog(
         onDismissRequest = onCancel,
-        title = { Text("Eliminar cita") },
+        title = { Text("Eliminar orden") },
         text = {
-            Text("¿Eliminar la cita de ${appointment.clientName}? Esta acción no se puede deshacer.")
+            Text("¿Eliminar la orden de ${appointment.clientName}? Esta acción no se puede deshacer.")
         },
         confirmButton = {
             TextButton(onClick = onConfirm) {

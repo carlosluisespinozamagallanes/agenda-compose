@@ -21,7 +21,7 @@ object SeedData {
                 clientName = "María López",
                 phone = "5551 2345",
                 address = "Avenida Las Américas 123, Zona 10",
-                description = "Limpieza profunda de cocina y baños",
+                description = "Limpieza profunda de cocina y baños (visita técnica)",
                 dateTimeMillis = day(0, 9, 0),
                 price = 350.0,
                 status = AppointmentStatus.Completed
@@ -72,6 +72,15 @@ object SeedData {
                 status = AppointmentStatus.Pending
             ),
             AppointmentEntity(
+                clientName = "Jorge Pineda",
+                phone = "5550 0112",
+                address = "Petapa, colonia San Rafael",
+                description = "Instalación de calentador de gas",
+                dateTimeMillis = day(3, 16, 0),
+                price = 520.0,
+                status = AppointmentStatus.Pending
+            ),
+            AppointmentEntity(
                 clientName = "Elena Ruiz",
                 phone = "5557 7665",
                 address = "Colonia San Martín, casa 102",
@@ -81,20 +90,11 @@ object SeedData {
                 status = AppointmentStatus.Cancelled
             ),
             AppointmentEntity(
-                clientName = "Jorge Pineda",
-                phone = "5550 0112",
-                address = "Petapa, colonia San Rafael",
-                description = "Instalación de calentador de gas",
-                dateTimeMillis = day(5, 16, 0),
-                price = 520.0,
-                status = AppointmentStatus.Pending
-            ),
-            AppointmentEntity(
                 clientName = "Lucía Herrera",
                 phone = "5558 8990",
                 address = "Carretera a El Salvador, km 18",
                 description = "Lava y plancha a domicilio (carga semanal)",
-                dateTimeMillis = day(7, 7, 30),
+                dateTimeMillis = day(5, 7, 30),
                 price = 150.0,
                 status = AppointmentStatus.Pending
             ),

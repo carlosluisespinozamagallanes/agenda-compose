@@ -14,7 +14,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.KeyboardType
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -24,6 +23,7 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SegmentedButtonValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -123,7 +123,7 @@ fun AppointmentForm(
             .verticalScroll(rememberScrollState())
     ) {
         Text(
-            text = if (isEditing) "Editar cita" else "Nueva cita",
+            text = if (isEditing) "Editar orden de servicio" else "Nueva orden de servicio",
             style = MaterialTheme.typography.headlineSmall
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -187,7 +187,7 @@ fun AppointmentForm(
                 modifier = Modifier.weight(1f)
             ) {
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                    Icon(Icons.Default.CalendarToday, contentDescription = null)
+                    Icon(imageVector = Icons.Default.CalendarToday, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(text = "Fecha: ${formatDate(dateTimeMillis)}")
                 }
@@ -197,7 +197,7 @@ fun AppointmentForm(
                 modifier = Modifier.weight(1f)
             ) {
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                    Icon(Icons.Default.AccessTime, contentDescription = null)
+                    Icon(imageVector = Icons.Default.AccessTime, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(text = "Hora: ${formatTime(dateTimeMillis)}")
                 }
@@ -274,7 +274,7 @@ fun AppointmentForm(
                 },
                 enabled = formValid
             ) {
-                Text(text = if (isEditing) "Guardar cambios" else "Guardar cita")
+                Text(text = if (isEditing) "Guardar cambios" else "Guardar orden")
             }
         }
     }
