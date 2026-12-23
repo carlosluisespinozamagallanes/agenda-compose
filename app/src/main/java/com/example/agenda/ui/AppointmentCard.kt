@@ -68,10 +68,10 @@ fun AppointmentCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Button(onClick = onWhatsApp) {
+                Button(onClick = { onWhatsApp() }) {
                     Text(text = "WhatsApp")
                 }
-                Button(onClick = onMaps) {
+                Button(onClick = { onMaps() }) {
                     Text(text = "Ver en mapas")
                 }
             }
@@ -80,13 +80,13 @@ fun AppointmentCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Button(onClick = onEdit) {
+                Button(onClick = { onEdit() }) {
                     Text(text = "Editar")
                 }
-                Button(onClick = onToggleComplete) {
+                Button(onClick = { onToggleComplete() }) {
                     Text(text = "Cambiar estado")
                 }
-                Button(onClick = onDelete) {
+                Button(onClick = { onDelete() }) {
                     Text(text = "Eliminar")
                 }
             }
