@@ -39,7 +39,7 @@ interface AppointmentDao {
     suspend fun insert(appointment: AppointmentEntity): Long
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertAll(vararg appointments: AppointmentEntity): Long
+    suspend fun insertAll(vararg appointments: AppointmentEntity): List<Long>
 
     @Update
     suspend fun update(appointment: AppointmentEntity)

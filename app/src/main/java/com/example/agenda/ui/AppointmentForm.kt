@@ -70,34 +70,40 @@ fun AppointmentForm(
 
     val datePickerDialog = remember(dateTimeMillis) {
         val calendar = Calendar.getInstance().apply { timeInMillis = dateTimeMillis }
-        DatePickerDialog(context) { _, year, month, dayOfMonth ->
-            val selected = Calendar.getInstance().apply { set(year, month, dayOfMonth) }
-            val current = Calendar.getInstance().apply { timeInMillis = dateTimeMillis }
-            current.set(Calendar.YEAR, selected.get(Calendar.YEAR))
-            current.set(Calendar.MONTH, selected.get(Calendar.MONTH))
-            current.set(Calendar.DAY_OF_MONTH, selected.get(Calendar.DAY_OF_MONTH))
-            dateTimeMillis = current.timeInMillis
-            showDatePicker = false
-        },
-        calendar.get(Calendar.YEAR),
-        calendar.get(Calendar.MONTH),
-        calendar.get(Calendar.DAY_OF_MONTH)
+        DatePickerDialog(
+            context,
+            DatePickerDialog.OnDateSetListener { _, year, month, dayOfMonth ->
+                val selected = Calendar.getInstance().apply { set(year, month, dayOfMonth) }
+                val current = Calendar.getInstance().apply { timeInMillis = dateTimeMillis }
+                current.set(Calendar.YEAR, selected.get(Calendar.YEAR))
+                current.set(Calendar.MONTH, selected.get(Calendar.MONTH))
+                current.set(Calendar.DAY_OF_MONTH, selected.get(Calendar.DAY_OF_MONTH))
+                dateTimeMillis = current.timeInMillis
+                showDatePicker = false
+            },
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH)
+        )
     }
 
     val timePickerDialog = remember(dateTimeMillis) {
         val calendar = Calendar.getInstance().apply { timeInMillis = dateTimeMillis }
-        TimePickerDialog(context) { _, hourOfDay, minute ->
-            val current = Calendar.getInstance().apply { timeInMillis = dateTimeMillis }
-            current.set(Calendar.HOUR_OF_DAY, hourOfDay)
-            current.set(Calendar.MINUTE, minute)
-            current.set(Calendar.SECOND, 0)
-            current.set(Calendar.MILLISECOND, 0)
-            dateTimeMillis = current.timeInMillis
-            showTimePicker = false
-        },
-        calendar.get(Calendar.HOUR_OF_DAY),
-        calendar.get(Calendar.MINUTE),
-        true
+        TimePickerDialog(
+            context,
+            TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
+                val current = Calendar.getInstance().apply { timeInMillis = dateTimeMillis }
+                current.set(Calendar.HOUR_OF_DAY, hourOfDay)
+                current.set(Calendar.MINUTE, minute)
+                current.set(Calendar.SECOND, 0)
+                current.set(Calendar.MILLISECOND, 0)
+                dateTimeMillis = current.timeInMillis
+                showTimePicker = false
+            },
+            calendar.get(Calendar.HOUR_OF_DAY),
+            calendar.get(Calendar.MINUTE),
+            true
+        )
     }
 
     LaunchedEffect(showDatePicker) {
