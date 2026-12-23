@@ -1,9 +1,9 @@
 package com.example.agenda.ui
 
+import java.text.DateFormat
 import java.text.NumberFormat
 import java.util.Calendar
 import java.util.Date
-import java.util.DateFormat
 import java.util.Locale
 
 fun formatDate(millis: Long): String =
