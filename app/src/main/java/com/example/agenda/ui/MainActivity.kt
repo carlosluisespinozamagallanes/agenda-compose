@@ -3,7 +3,7 @@ package com.example.agenda.ui
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.agenda.data.local.AppDatabase
 import com.example.agenda.data.local.AppointmentRepository
 import com.example.agenda.ui.theme.AgendaTheme
@@ -39,7 +40,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            if (database.value == null) {
+            if (database == null) {
                 AgendaTheme {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
@@ -53,7 +54,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             } else {
-                val repository = AppointmentRepository(database.value!!.appointmentDao())
+                val repository = AppointmentRepository(database!!.appointmentDao())
                 val viewModel: AppViewModel = viewModel { AppViewModel(repository) }
                 AgendaTheme {
                     AgendaScreen(viewModel)
