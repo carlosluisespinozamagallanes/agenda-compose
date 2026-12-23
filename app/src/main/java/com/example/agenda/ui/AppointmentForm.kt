@@ -17,7 +17,7 @@ fun AppointmentForm(
         AppointmentStatus.Pending -> "Pendiente"
         AppointmentStatus.Completed -> "Completado"
         AppointmentStatus.Cancelled -> "Cancelado"
-        null -> "Pendiente"
+        else -> "Pendiente"
     }
     val title = if (appointment != null) "Editar orden de servicio" else "Nueva orden de servicio"
     Text(
