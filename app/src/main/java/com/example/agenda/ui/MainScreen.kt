@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
@@ -46,6 +48,7 @@ import com.example.agenda.data.local.AppointmentStatus
 import com.example.agenda.ui.theme.Primary
 import com.example.agenda.ui.theme.SurfaceVariant
 import com.example.agenda.ui.theme.statusColor
+import java.util.Calendar
 
 enum class AppointmentTab { Today, Tomorrow, Upcoming }
 
@@ -97,8 +100,9 @@ fun AgendaScreen(viewModel: AppViewModel) {
         .filter { isSameMonth(it.dateTimeMillis) && it.status == AppointmentStatus.Completed }
         .sumOf { it.price }
 
-    val editAppointment = if (formMode is FormMode.Edit) {
-        appointments.find { it.id == formMode.id }
+    val editMode = formMode as? FormMode.Edit
+    val editAppointment = if (editMode != null) {
+        appointments.find { it.id == editMode.id }
     } else null
 
     Scaffold(
@@ -123,9 +127,9 @@ fun AgendaScreen(viewModel: AppViewModel) {
             Spacer(modifier = Modifier.height(16.dp))
 
             TabRow(
-                selected = tab.ordinal,
-                onTabClick = { tab = AppointmentTab.values()[it] },
-                indicator = { tabIndex ->
+                selectedTabIndex = tab.ordinal,
+                onTabClick = { index -> tab = AppointmentTab.values()[index] },
+                indicator = {
                     TabDefaults.Indicator(
                         modifier = Modifier.width(64.dp),
                         indicatorShape = RoundedCornerShape(8.dp)
@@ -134,20 +138,23 @@ fun AgendaScreen(viewModel: AppViewModel) {
                 containerColor = SurfaceVariant
             ) {
                 Tab(
-                    text = { Text("Hoy ($countToday)") },
                     selected = tab == AppointmentTab.Today,
                     onClick = { tab = AppointmentTab.Today }
-                )
+                ) {
+                    Text(text = "Hoy ($countToday)")
+                }
                 Tab(
-                    text = { Text("Mañana ($countTomorrow)") },
                     selected = tab == AppointmentTab.Tomorrow,
                     onClick = { tab = AppointmentTab.Tomorrow }
-                )
+                ) {
+                    Text(text = "Mañana ($countTomorrow)")
+                }
                 Tab(
-                    text = { Text("Próximos ($countUpcoming)") },
                     selected = tab == AppointmentTab.Upcoming,
                     onClick = { tab = AppointmentTab.Upcoming }
-                )
+                ) {
+                    Text(text = "Próximos ($countUpcoming)")
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -267,7 +274,7 @@ private fun EmptyListMessage(tab: AppointmentTab) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
-            imageVector = Icons.Default.EventBusy,
+            imageVector = Icons.Default.Event,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
