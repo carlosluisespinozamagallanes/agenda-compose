@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Context
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,17 +13,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.KeyboardType
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SegmentedButtonValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material.icons.Icons
@@ -33,6 +32,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.FontWeight
 import androidx.compose.ui.unit.dp
@@ -225,37 +225,58 @@ fun AppointmentForm(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
-        SegmentedButton(
-            selectedValue = status,
-            onValueSelected = { status = it },
-            colors = SegmentedButtonDefaults.segmentedButtonColors(
-                selectedContainerColor = Primary,
-                selectedTextColor = OnPrimary
-            )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            SegmentedButtonValue(value = AppointmentStatus.Pending) { Text(text = "Pendiente") }
-            SegmentedButtonValue(value = AppointmentStatus.Completed) { Text(text = "Completado") }
-            SegmentedButtonValue(value = AppointmentStatus.Cancelled) { Text(text = "Cancelado") }
+            Button(
+                onClick = { status = AppointmentStatus.Pending },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (status == AppointmentStatus.Pending) Primary else MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = if (status == AppointmentStatus.Pending) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            ) {
+                Text(text = "Pendiente")
+            }
+            Button(
+                onClick = { status = AppointmentStatus.Completed },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (status == AppointmentStatus.Completed) Primary else MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = if (status == AppointmentStatus.Completed) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            ) {
+                Text(text = "Completado")
+            }
+            Button(
+                onClick = { status = AppointmentStatus.Cancelled },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (status == AppointmentStatus.Cancelled) Primary else MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = if (status == AppointmentStatus.Cancelled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            ) {
+                Text(text = "Cancelado")
+            }
         }
         Spacer(modifier = Modifier.height(24.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             TextButton(onClick = onCancel) {
                 Text(text = "Cancelar")
             }
             if (isEditing && onDelete != null) {
-                Spacer(modifier = Modifier.width(8.dp))
-                OutlinedButton(
-                    onClick = { onDelete(appointment) },
-                    colors = OutlinedButtonDefaults
-                        .outlinedButtonColors(contentColor = Error, borderColor = Error)
+                val appt = appointment
+                Button(
+                    onClick = { onDelete(appt) },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Error,
+                        contentColor = Color(0xFF0B0B0B)
+                    )
                 ) {
                     Text(text = "Eliminar")
                 }
             }
-            Spacer(modifier = Modifier.width(8.dp))
             Button(
                 onClick = {
                     clientError = clientName.isBlank()

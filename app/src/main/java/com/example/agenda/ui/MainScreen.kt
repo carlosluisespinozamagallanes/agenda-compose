@@ -26,7 +26,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabDefaults
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -107,14 +106,16 @@ fun AgendaScreen(viewModel: AppViewModel) {
 
     Scaffold(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        floatingActionButton = if (formMode == null) {
-            FloatingActionButton(
-                onClick = { formMode = FormMode.Add },
-                containerColor = MaterialTheme.colorScheme.primary
-            ) {
-                Icon(Icons.Default.Add, contentDescription = "Nueva orden")
+        floatingActionButton = {
+            if (formMode == null) {
+                FloatingActionButton(
+                    onClick = { formMode = FormMode.Add },
+                    containerColor = MaterialTheme.colorScheme.primary
+                ) {
+                    Text(text = "+")
+                }
             }
-        } else null
+        }
     ) { padding ->
         Column(modifier = Modifier.padding(padding)) {
             Text(
@@ -128,14 +129,7 @@ fun AgendaScreen(viewModel: AppViewModel) {
 
             TabRow(
                 selectedTabIndex = tab.ordinal,
-                onTabClick = { index -> tab = AppointmentTab.values()[index] },
-                indicator = {
-                    TabDefaults.Indicator(
-                        modifier = Modifier.width(64.dp),
-                        indicatorShape = RoundedCornerShape(8.dp)
-                    )
-                },
-                containerColor = SurfaceVariant
+                onTabClick = { index -> tab = AppointmentTab.values()[index] }
             ) {
                 Tab(
                     selected = tab == AppointmentTab.Today,
@@ -239,7 +233,7 @@ fun AgendaScreen(viewModel: AppViewModel) {
 private fun HeaderSummary(incomeToday: Double, incomeMonth: Double) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spaceBetween,
+        horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
         IncomeChip(label = "Ingresos hoy", amount = incomeToday)
@@ -273,11 +267,6 @@ private fun EmptyListMessage(tab: AppointmentTab) {
         modifier = Modifier.fillMaxSize().padding(top = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(
-            imageVector = Icons.Default.Event,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
-        )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
             text = "No hay órdenes $label",
