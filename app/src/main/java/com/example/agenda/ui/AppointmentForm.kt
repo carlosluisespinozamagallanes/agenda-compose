@@ -1,8 +1,6 @@
 package com.example.agenda.ui
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.layout.rememberScrollState
-import androidx.compose.foundation.layout.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -53,7 +51,6 @@ fun AppointmentForm(
         modifier = Modifier
             .fillMaxWidth()
             .padding(20.dp)
-            .verticalScroll(rememberScrollState())
     ) {
         Text(text = title, style = MaterialTheme.typography.headlineMedium)
 
@@ -68,8 +65,7 @@ fun AppointmentForm(
         TextField(
             label = { Text(text = "Teléfono") },
             value = phone,
-            onValueChange = { phone = it },
-
+            onValueChange = { phone = it }
         )
         Spacer(modifier = Modifier.height(12.dp))
         TextField(
@@ -99,16 +95,14 @@ fun AppointmentForm(
                 label = { Text(text = "Hora") },
                 value = timeText,
                 onValueChange = { timeText = it },
-                modifier = Modifier.weight(1f),
-
+                modifier = Modifier.weight(1f)
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
         TextField(
             label = { Text(text = "Precio del servicio") },
             value = priceText,
-            onValueChange = { priceText = it },
-
+            onValueChange = { priceText = it }
         )
         Spacer(modifier = Modifier.height(12.dp))
 

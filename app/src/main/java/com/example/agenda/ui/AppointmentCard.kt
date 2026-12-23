@@ -17,8 +17,8 @@ import com.example.agenda.ui.theme.statusColor
 fun AppointmentCard(
     appointment: AppointmentEntity,
     onEdit: () -> Unit,
-    onWhatsApp: () -> Unit,
-    onMaps: () -> Unit,
+    onWhatsApp: @Composable () -> Unit,
+    onMaps: @Composable () -> Unit,
     onToggleComplete: () -> Unit,
     onDelete: () -> Unit
 ) {
