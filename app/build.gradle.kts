@@ -4,6 +4,11 @@ plugins {
     alias(libs.plugins.kotlin.kapt)
 }
 
+repositories {
+    google()
+    mavenCentral()
+}
+
 android {
     namespace = "com.example.agenda"
     compileSdk = 34
