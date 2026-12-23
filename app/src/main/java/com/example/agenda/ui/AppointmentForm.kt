@@ -13,8 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardOptions
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import com.example.agenda.data.local.AppointmentEntity
 import com.example.agenda.data.local.AppointmentStatus
 
@@ -68,7 +67,7 @@ fun AppointmentForm(
             label = { Text(text = "Teléfono") },
             value = phone,
             onValueChange = { phone = it },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+
         )
         Spacer(modifier = Modifier.height(12.dp))
         TextField(
@@ -99,7 +98,7 @@ fun AppointmentForm(
                 value = timeText,
                 onValueChange = { timeText = it },
                 modifier = Modifier.weight(1f),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Time)
+
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
@@ -107,7 +106,7 @@ fun AppointmentForm(
             label = { Text(text = "Precio del servicio") },
             value = priceText,
             onValueChange = { priceText = it },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+
         )
         Spacer(modifier = Modifier.height(12.dp))
 

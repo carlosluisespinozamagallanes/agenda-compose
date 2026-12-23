@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
 
             // Inicialización segura de Room en Dispatchers.IO con try/catch.
             LaunchedEffect(Unit) {
-                database.value = withContext(Dispatchers.IO) {
+                database = withContext(Dispatchers.IO) {
                     try {
                         AppDatabase.getDatabase(context)
                     } catch (e: Exception) {

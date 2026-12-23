@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.agenda.data.local.AppointmentEntity
 import com.example.agenda.data.local.AppointmentStatus
@@ -71,8 +70,14 @@ fun AgendaScreen(viewModel: AppViewModel) {
             showForm = false
         },
         onCancel = { editing = null; showForm = false },
-        onWhatsApp = { a -> openWhatsApp(a) },
-        onMaps = { address -> openMaps(address) },
+        onWhatsApp = { a ->
+            val ctx = LocalContext.current
+            IntentHelper.openWhatsApp(ctx, a) { /* WhatsApp no disponible */ }
+        },
+        onMaps = { address ->
+            val ctx = LocalContext.current
+            IntentHelper.openMaps(ctx, address) { /* Mapas no disponible */ }
+        },
         onToggle = { a -> toggleStatus(viewModel, a) },
         onDelete = { a -> viewModel.delete(a) },
         todayCards = todayCards,
@@ -105,12 +110,7 @@ private fun BoxContent(
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             topBar = {
-                TopAppBar(
-                    title = { Text(text = "Órdenes de Servicio") },
-                    colors = TopAppBarDefaults.mediumTopAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    )
-                )
+                TopAppBar(title = { Text(text = "Órdenes de Servicio") })
             },
             floatingActionButton = {
                 FloatingActionButton(onClick = onNew) {
@@ -212,14 +212,4 @@ private fun toggleStatus(viewModel: AppViewModel, appointment: AppointmentEntity
     viewModel.save(appointment.copy(status = next))
 }
 
-@Composable
-private fun openWhatsApp(appointment: AppointmentEntity) {
-    val context = LocalContext.current
-    IntentHelper.openWhatsApp(context, appointment) { /* WhatsApp no disponible */ }
-}
 
-@Composable
-private fun openMaps(address: String) {
-    val context = LocalContext.current
-    IntentHelper.openMaps(context, address) { /* Mapas no disponible */ }
-}
