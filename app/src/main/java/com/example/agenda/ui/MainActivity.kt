@@ -27,11 +27,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val context = applicationContext
         setContent {
-            val database by remember { mutableStateOf<AppDatabase?>(null) }
+            val databaseState = remember { mutableStateOf<AppDatabase?>(null) }
 
             // Inicialización segura de Room en Dispatchers.IO con try/catch.
             LaunchedEffect(Unit) {
-                database = withContext(Dispatchers.IO) {
+                databaseState.value = withContext(Dispatchers.IO) {
                     try {
                         AppDatabase.getDatabase(context)
                     } catch (e: Exception) {
@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            if (database == null) {
+            if (databaseState.value == null) {
                 AgendaTheme {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             } else {
-                val repository = AppointmentRepository(database!!.appointmentDao())
+                val repository = AppointmentRepository(databaseState.value!!.appointmentDao())
                 val viewModel: AppViewModel = viewModel { AppViewModel(repository) }
                 AgendaTheme {
                     AgendaScreen(viewModel)

@@ -1,6 +1,8 @@
 package com.example.agenda.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.rememberScrollState
+import androidx.compose.foundation.layout.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
