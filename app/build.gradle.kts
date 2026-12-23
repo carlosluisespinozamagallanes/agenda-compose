@@ -110,6 +110,6 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
-        unitTests.includeAndroidResources = true
+        unitTests.isIncludeAndroidResources = true
     }
 }
